@@ -60,7 +60,7 @@ Schema of JSON pages for all monitored systems.
 * either as string, key for components
 * or as set of key value pairs
   * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
-  * **color**, color of component (can be key or key value pair as described above for system color, default `color`)
+  * **color**, color of component (can be string or key value pair as described above for system color, default `color`)
   * **name**, name of component (default `name`)
   * **message**, textual description of component/status (optional)
 
@@ -82,8 +82,8 @@ Schema of JSON pages for all monitored systems.
 
 ### Bonus
 
-**package-version**, key for package name/version of system from JSON payload
-**message**, key for textual description from JSON payload
+* **package-version**, key for package name/version of system from JSON payload
+* **message**, key for textual description from JSON payload
 
 *Example:*
 
