@@ -23,13 +23,13 @@ Schema of JSON pages for all monitored systems.
 ### Required:
 
 * **system**, name of the system, matching entry in hosts.yaml
-* **url**, URL template, with `%host%` being matched against `hostname` in hosts.yaml
+* **url**, URL template, with `%hostname%` being matched against `hostname` in hosts.yaml
 
 *Example:*
 
 ```yaml
 - system: MySystem
-  url: http://%host%:80/
+  url: http://%hostname%:80/
 ```
 
 ### Optional
