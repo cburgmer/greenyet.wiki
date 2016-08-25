@@ -80,6 +80,18 @@ Schema of JSON pages for all monitored systems.
       message: "description"
   ```
 
+  ```yaml
+  - ...
+    components:                 # to match {"subSystems": [{"label": "my sub system", "status": "warning", "description": "n/a"}]}
+      json-path: $.subSystems
+      color:
+        json-path: $.status
+        green-value: "healthy"
+        yellow-value: "warning"
+      name: "label"
+      message: "description"
+  ```
+
 * **package-version**, key for package name/version of system from JSON payload
 
   *Example:*
