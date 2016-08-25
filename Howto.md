@@ -34,61 +34,66 @@ Schema of JSON pages for all monitored systems.
 
 ### Optional
 
-**color**, system color from JSON payload
-* either as string, key for system color value
-* or as set of key value pairs
-  * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
-  * **green-value**, value indicating green status (default `green`)
-  * **yellow-value**, value indicating yellow status (default `yellow`)
+* **color**, system color from JSON payload
+  * either as string, key for system color value
+  * or as set of key value pairs
+    * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
+    * **green-value**, value indicating green status (default `green`)
+    * **yellow-value**, value indicating yellow status (default `yellow`)
 
-*Examples:*
+  *Examples:*
 
-```yaml
-- ...
-  color: status                      # to match {"status": "green"}
-```
+  ```yaml
+  - ...
+    color: status                      # to match {"status": "green"}
+  ```
 
-```yaml
-- ...
-  color:                             # to match {"statuses": [{"color": "healthy"}]}
-    json-path: $.statuses[0].color
-    green-value: "healthy"
-    yellow-value: "warning"
-```
+  ```yaml
+  - ...
+    color:                             # to match {"statuses": [{"color": "healthy"}]}
+      json-path: $.statuses[0].color
+      green-value: "healthy"
+      yellow-value: "warning"
+  ```
 
-**components**, component entries from JSON payload
-* either as string, key for components
-* or as set of key value pairs
-  * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
-  * **color**, color of component (can be string or key value pair as described above for system color, default `color`)
-  * **name**, name of component (default `name`)
-  * **message**, textual description of component/status (optional)
+* **components**, component entries from JSON payload
+  * either as string, key for components
+  * or as set of key value pairs
+    * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
+    * **color**, color of component (can be string or key value pair as described above for system color, default `color`)
+    * **name**, name of component (default `name`)
+    * **message**, textual description of component/status (optional)
 
-*Examples:*
+  *Examples:*
 
-```yaml
-- ...
-  components: subSystems      # to match {"subSystems": [{"name": "my sub system", "color": "green"}]}
-```
+  ```yaml
+  - ...
+    components: subSystems      # to match {"subSystems": [{"name": "my sub system", "color": "green"}]}
+  ```
 
-```yaml
-- ...
-  components:                 # to match {"subSystems": [{"label": "my sub system", "status": "green", "description": "n/a"}]}
-    json-path: $.subSystems
-    color: "status"
-    name: "label"
-    message: "description"
-```
-
-### Bonus
+  ```yaml
+  - ...
+    components:                 # to match {"subSystems": [{"label": "my sub system", "status": "green", "description": "n/a"}]}
+      json-path: $.subSystems
+      color: "status"
+      name: "label"
+      message: "description"
+  ```
 
 * **package-version**, key for package name/version of system from JSON payload
+
+  *Example:*
+
+  ```yaml
+  - ...
+    package-version: version    # to match {"version": "my-artifact-1.0.0"}
+  ```
+
 * **message**, key for textual description from JSON payload
 
-*Example:*
+  *Example:*
 
-```yaml
-- ...
-  package-version: "version"   # to match {"version": "my-artifact-1.0.0"}
-  message: "status"            # to match {"message": "Up and running"}
-```
+  ```yaml
+  - ...
+    message: status             # to match {"message": "Up and running"}
+  ```
