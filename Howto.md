@@ -44,11 +44,13 @@ Schema of JSON pages for all monitored systems.
 *Examples:*
 
 ```yaml
-- color: status                      # to match {"status": "green"}
+- ...
+  color: status                      # to match {"status": "green"}
 ```
 
 ```yaml
-- color:                             # to match {"statuses": [{"color": "healthy"}]}
+- ...
+  color:                             # to match {"statuses": [{"color": "healthy"}]}
     json-path: $.statuses[0].color
     green-value: "healthy"
     yellow-value: "warning"
@@ -65,13 +67,28 @@ Schema of JSON pages for all monitored systems.
 *Examples:*
 
 ```yaml
-- components: subSystems      # to match {"subSystems": [{"name": "my sub system", "color": "green"}]}
+- ...
+  components: subSystems      # to match {"subSystems": [{"name": "my sub system", "color": "green"}]}
 ```
 
 ```yaml
-- components:                 # to match {"subSystems": [{"label": "my sub system", "status": "green", "description": "n/a"}]}
+- ...
+  components:                 # to match {"subSystems": [{"label": "my sub system", "status": "green", "description": "n/a"}]}
     json-path: $.subSystems
     color: "status"
     name: "label"
     message: "description"
+```
+
+### Bonus
+
+**package-version**, key for package name/version of system from JSON payload
+**message**, key for textual description from JSON payload
+
+*Example:*
+
+```yaml
+- ...
+  package-version: "version"   # to match {"version": "my-artifact-1.0.0"}
+  message: "status"            # to match {"message": "Up and running"}
 ```
