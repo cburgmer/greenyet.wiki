@@ -1,8 +1,26 @@
-## Configuration
+## hosts.yaml
 
-### status_url.yaml
+List of all hosts to monitor.
 
-#### Required:
+### Required:
+
+* **system**, unique name of the system
+* **environment**, name of environment
+* **hostname**, host of machine entry, matched against `url` of entry in status_url.yaml
+
+*Example:*
+
+```yaml
+- system: SimpleSystem
+  environment: DEV
+  hostname: 192.168.0.10
+```
+
+## status_url.yaml
+
+Schema of JSON pages for all monitored systems.
+
+### Required:
 
 * **system**, name of the system, matching entry in hosts.yaml
 * **url**, URL template, with `%host%` being matched against `hostname` in hosts.yaml
@@ -14,7 +32,7 @@
   url: http://%host%:80/
 ```
 
-#### Optional
+### Optional
 
 **color**, system color from JSON payload
 * either as string, key for system color value
