@@ -101,7 +101,7 @@ Schema of JSON pages for all monitored systems.
     package-version: version    # to match {"version": "my-artifact-1.0.0"}
   ```
 
-* **message**, key for textual description from JSON payload
+* **message**, key for textual message from JSON payload
 
   *Example:*
 
