@@ -107,5 +107,5 @@ Schema of JSON pages for all monitored systems.
 
   ```yaml
   - ...
-    message: status             # to match {"message": "Up and running"}
+    message: status             # to match {"status": "Up and running"}
   ```
