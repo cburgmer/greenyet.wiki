@@ -11,7 +11,7 @@ List of all hosts to monitor.
 *Example:*
 
 ```yaml
-- system: SimpleSystem
+- system: MySystem
   environment: DEV
   hostname: 192.168.0.10
 ```
