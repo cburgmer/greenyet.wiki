@@ -4,7 +4,7 @@ You can monitor just based on a HTTP 200 response, if you don't have an elaborat
 
 ### Red is red is yellow
 
-A red component can indicate an overall red system, or just leave just the component affected (i.e. the overall system could just be yellow). Your service will probably have its own logic for when the overall status should change. Until you implement that, red will be red, and yellow will be yellow.
+A red component can indicate an overall red system, or leave the general system unaffected (i.e. the overall system could just be yellow). Your service will probably have its own logic for when the overall status should change. Until you implement that (see `color` in https://github.com/cburgmer/greenyet/wiki/Howto#optional), a red component will set a red overall color, and a yellow one overall yellow.
 
 ### Monitor your whole lot together
 
