@@ -109,3 +109,12 @@ Schema of JSON pages for all monitored systems.
   - ...
     message: status             # to match {"status": "Up and running"}
   ```
+
+* **known-status-codes**, list of status codes which might carry a JSON payload (default `[200]`)
+
+  *Example:*
+
+  ```yaml
+  - ...
+    known-status-codes: [200, 503]
+  ```
