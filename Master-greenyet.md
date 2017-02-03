@@ -17,3 +17,9 @@ Get your environments sorted in the order from dev to prod. Make use of the [env
 ### Understand the *time to failure*
 
 The polling interval duration configured in `POLLING_INTERVAL` matches the status page request timeout. Worst case duration for a failure to be reported on the dashboard is the sum of the request timeout/polling time (default 5 seconds) and the dashboard refresh (5 seconds).
+
+### Have a slim status page
+
+Be aware of the load that greenyet will put on your systems. A combination of polling interval, number of hosts monitored, and number of instances of greenyet running, will certainly leave an impression on your architecture if the status page takes time to load, or worse triggers more HTTP requests downstream. 
+
+What worked for us so far was either just passively logging the internal status of application (just serving up those logs), or if more up-to-date information is required debounce costlier operations.
