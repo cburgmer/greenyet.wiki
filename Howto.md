@@ -61,14 +61,14 @@ Schema of JSON pages for all monitored systems.
   * or as set of key value pairs
     * **json-path**, JSON path query as supported via [json-path](https://github.com/gga/json-path)
     * **color**, color of component (can be string or key value pair as described above for system color, default `color`)
-    * **name**, name of component (default `name`)
+    * **name**, name of component (optional)
     * **message**, textual description of component/status (optional)
 
   *Examples:*
 
   ```yaml
   - ...
-    components: subSystems      # to match {"subSystems": [{"name": "my sub system", "color": "green"}]}
+    components: subSystems      # to match {"subSystems": {"my sub system": {"color": "green"}}}
   ```
 
   ```yaml
