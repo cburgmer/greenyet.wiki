@@ -8,7 +8,7 @@ If your service exposes child component statuses, greenyet can derive the overal
 
 ### Monitor your whole lot together
 
-Put in your reverse proxy/load balancer together with your nodes. Most of the times your machines will be green, so only the first entry of the config will be shown per environment (e.g. the reverse proxy, your call). The list unfolds once one machine changes color.
+Put in your reverse proxy/load balancer together with your nodes. Most of the times your machines will be green, so only the first entry of the config will be shown per environment (e.g. the reverse proxy, your call). The list unfolds once one machine changes color. This behaviour is known as collapsing. If you want to remove this behaviour add the `?collapse=false` query parameter to the greenyet URL. Collapsed nodes will be clearly marked with the 'COLLAPSED' indicator.
 
 ### Visualise the flow to production
 
